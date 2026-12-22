@@ -24,6 +24,7 @@ class TripletDataset(Dataset):
         self.people = list(self.index.keys())
         self.transform = transform
         self.items = [(p, path) for p, paths in self.index.items() for path in paths]
+        self.person_to_id = {p: i for i, p in enumerate(self.people)}   # person name -> number
 
     def __len__(self):
         return len(self.items)
@@ -38,4 +39,4 @@ class TripletDataset(Dataset):
         a = self.transform(Image.open(anchor_path).convert("RGB"))
         p = self.transform(Image.open(positive_path).convert("RGB"))
         n = self.transform(Image.open(negative_path).convert("RGB"))
-        return a, p, n
+        return a, p, n, self.person_to_id[person], self.person_to_id[neg_person]
