@@ -3,7 +3,7 @@ from torch.utils.data import Dataset
 from torchvision import transforms
 from PIL import Image
 
-DATA_DIR = "data/lfw"
+DATA_DIR = "data/lfw_cropped"
 
 def build_index(people):
     index = {}
