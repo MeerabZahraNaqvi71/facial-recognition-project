@@ -57,4 +57,7 @@ Mining, validation triplet accuracy after 3 epochs: easy 0.866, semi-hard 0.861,
 
 
 Test results: (paste the lines printed by test.py here)
+threshold 0.835 | test accuracy 0.818 | AUC 0.902
+known identification accuracy: 0.617
+unknown rejected: 0.01
 
