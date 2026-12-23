@@ -1,0 +1,6 @@
+body { background: #eef3f6; color: #16262e; }
+.panel { background: #fff; border-left: 4px solid #0f6e8c; padding: 1rem; margin-bottom: 1rem; }
+.panel h2 { font-size: 1.1rem; font-weight: 600; }
+#screen, #player { max-width: 100%; width: 100%; }
+#screen:not([width]) { display: none; }
+.skip { width: 4rem; border: 1px solid #999; text-align: center; }
