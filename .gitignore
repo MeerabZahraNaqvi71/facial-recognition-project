@@ -6,3 +6,13 @@ __pycache__/
 .ipynb_checkpoints/
 
 test_photos/
+
+my_gallery/
+results/*correct.png
+results/*wrong.png
+saved_model/gallery.json
+
+my_gallery/
+results/*correct.png
+results/*wrong.png
+saved_model/gallery.json
