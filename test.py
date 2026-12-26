@@ -54,6 +54,30 @@ print("known identification accuracy:", round(np.mean([nearest(e)[0] == p for p,
 strangers = random.sample(split["unknown"], min(300, len(split["unknown"])))
 print("unknown rejected:", round(np.mean([nearest(load(p)[0])[0] == "Unknown" for p in strangers]), 3))
 
+# Threshold for naming people, using a small gallery like the app's
+pool = random.sample(split["unknown"], 600)
+tune = [load(p)[0] for p in pool[:300]]
+check = [load(p)[0] for p in pool[300:]]
+
+def score(data, others, t):
+    rng = random.Random(0)
+    people = [p for p in data if len(data[p]) > 5]
+    known, unknown = [], []
+    for _ in range(50):
+        chosen = rng.sample(people, min(6, len(people)))
+        cents = np.array([centroid(data[p][:5]) for p in chosen])
+        for i, p in enumerate(chosen):
+            for e in data[p][5:]:
+                d = np.linalg.norm(cents - e, axis=1)
+                known.append(d.argmin() == i and d.min() <= t)
+        for e in rng.sample(others, 20):
+            unknown.append(np.linalg.norm(cents - e, axis=1).min() > t)
+    return np.mean(known), np.mean(unknown)
+
+id_thr = float(max(np.linspace(0.3, 1.2, 91), key=lambda t: sum(score(val, tune, t))))
+k, u = score(test, check, id_thr)
+print(f"naming threshold {id_thr:.2f} | known correct {k:.3f} | unknown rejected {u:.3f}")
+json.dump({"threshold": id_thr, "verification_threshold": thr}, open("saved_model/threshold.json", "w"))
 # t-SNE of the 8 test people with most images
 top = sorted(test, key=lambda p: -len(test[p]))[:8]
 points = TSNE(perplexity=15, random_state=42).fit_transform(np.vstack([test[p] for p in top]))
