@@ -61,3 +61,5 @@ threshold 0.835 | test accuracy 0.818 | AUC 0.902
 known identification accuracy: 0.617
 unknown rejected: 0.01
 
+## Limitations
+In the app I set the naming threshold by hand to 0.75. My own photos and most gallery test photos were recognised, but David_Beckham showed as Unknown and some strangers were given names. The model was trained from scratch for a short time. More epochs and data augmentation could improve it.
